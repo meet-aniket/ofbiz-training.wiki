@@ -42,3 +42,35 @@ When I started analyzing and part data modal, it was confusing for me because th
 	]
 }
 ```
+
+### Insert statements:
+Now, we have our sample JSON data and now we will insert this data into systems using queries 
+
+1. First we will insert record into the master entity query to get the **partyId**
+```SQL
+insert into party (party_id,party_type_id,status_id) values ('8000','PERSON','PARTY_ENABLED')
+```
+
+> Person entity has the foreign key relationship with the party as its parent entity so each time when we add a new person we always have to create a new party. (it has many-to-one relation ship with the **Party** entity)
+
+2. Secondly we create the person using the **partyId** 
+```SQL
+(party_id,first_name,last_name,personal_title,gender,birth_date,height,weight) values ('8000','Aniket','Pandey','Mr.','M','1999-11-15',5.8,73)
+```
+
+3. Then we add the contact information of the person
+```SQL
+insert into contact_mech (contact_mech_id,contact_mech_type_id,info_string) values ('8000','EMAIL_ADDRESS','aniket.pandey@hotwaxsystems.com')
+
+insert into telecom_number (contact_mech_id,country_code,contact_number) values ('8001','91',9691207404)
+
+insert into contact_mech (contact_mech_id,contact_mech_type_id,info_string) values ('8002','POSTAL_ADDRESS',null)
+insert into postal_address (contact_mech_id,to_name,attn_name,address1,address2,house_number,city,postal_code,country_geo_id,state_province_geo_id) values ('8002','aniket pandey',’Home’,'Raund','Satna',518,'Satna','485447','IND','IN-MP')
+insert into party_contact_mech (party_id,contact_mech_id,from_date) values ('8000','8002','2000-01-02 01:00:01')
+
+
+insert into contact_mech (contact_mech_id,contact_mech_type_id,info_string) values ('8003','POSTAL_ADDRESS',null)
+insert into postal_address (contact_mech_id,to_name,attn_name,address1,address2,house_number,city,postal_code,country_geo_id,state_province_geo_id) values ('8003','Hotwax Systems','Office','Scheme Number 78','Part II, Vijay Nagar',80,'Indore','452010','IND','IN-MP')
+insert into party_contact_mech (party_id,contact_mech_id,from_date) values ('8000','8003','2000-01-01 00:00:05')
+```
+
