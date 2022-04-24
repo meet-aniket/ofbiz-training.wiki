@@ -1,1 +1,1 @@
-# Learning while creating Party Data modal
+## **Learnings while doing assignment of Party Data model**
