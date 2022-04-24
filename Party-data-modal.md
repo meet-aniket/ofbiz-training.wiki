@@ -1,4 +1,4 @@
-## **Party Data model assignment**
+## **Assignment related to party Data model**
 
 When I started analyzing and part data modal, it was confusing for me because there were multiple entities and those entities were interconnected and had shared relationships between them like one-to-one, one-to-many, many-to-one, and many-to-many. But in data modal I observed a pattern which helped me a lot to understand the flow of data and how tables are connected with each other like suffix and prifixes in the name of entities, there is a common prefix which is used in most of the tables of party dat modal is **Party** keyword and there are many entities which hae direct or indirect relation with party table which shares a key with all of them is **partyId** which a unique and shared throughout the whole party data modal. 
 
